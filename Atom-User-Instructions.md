@@ -19,6 +19,20 @@ The language-cql package supports a number of data models.  Existing eCQMs writt
 When using Atom to author or convert eCQMs, a data model must be specified.  This is done by typing in an expression such as: using FHIR version '4.0.0'.  It is also necessary to ensure that any dependency libraries, such as FHIR Helpers or common functions libraries are contained within the same directory as the eCQM file.  
 
 # Using GitHub with Atom
-Atom has GitHub functionality built in when installed.  In order to use this functionality, it is first necessary to create a repository file within the Atom project space.  
-   
+Atom has GitHub functionality built in when installed.  In order to use this functionality, it is first necessary to create a repository file within the Atom project space. To do so, hit the control, shift, and “p” keys in Atom to bring up a list of commands*. Click on “GitHub: Clone” 
+
+In 'Clone From' box, enter in the location of the github directory.  This URL is available on the GitHub site under the green 'Clone or download' box.  For draft measures repo, the URL is: https://github.com/cqframework/draft-measures.git
+
+In the 'To directory' box, enter the location on your local machine where you want to store the repository.
+
+Once the repository is set-up within Atom, users are able to make changes to files and commit them directly to GitHub.  Within Atom, any file within the repository that has been changed by the user will be highlighted in yellow.  Once changes are ready to commit, be sure to save the file, then complete the following steps.
+
+Click the ‘fetch’ button to determine if the master repository has changed. If there are changes, the fetch button will change to ‘pull’ with the number of changes on the repository.  Click ‘pull’ which downloads any changes.  This step helps to reduce possibility of merge conflicts.  Next, select the ‘Git’ pane in the lower right hand corner.  The changes should now show in ‘Unstaged Changes.’  Select ‘Stage All’ and the file(s) will move to ‘Staged Changes’ box
+You will need to include a commit message such as ‘EXM123 Draft’ or ‘EXM123 initial commit’.  Once the message is entered, click ‘Commit to master’.  Select ‘Commit to Master’.  You will now see your update listed below.  If you would like to undo the commit, click ‘undo’ and the repository will revert to the previous version.  
+
+Please note, permissions need to be granted to the draft measures repository before being able to commit.  To gain access, please email your GitHub user ID to robert.samples@esacinc.com with your request.  
+
+### Perform Validation of eCQMs in Atom
+
+The Atom plug-in now contains a function to validate cql against a test patient.    Performing vaildation requires a specifc file structure to execute which is contatained in the Connectathon Repository.  To execute, select a CQL Library within the connectathon repository.  Navigate to the CQL file you want to test within the repository.  Right click and select 'Execute CQL' from the menu.  A new text file will open with 'Running tests' at the top.  The plug-in will validate the path for test data and dependency terminology library.  When the test completes, each validated line, an output will be contained within the bracket for that line.  If no data was found, the bracket will be empty.  By reviewing the resources generated, the user can determine if the expected result was met.  
 
